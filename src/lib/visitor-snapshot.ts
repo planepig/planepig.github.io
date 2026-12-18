@@ -1,6 +1,9 @@
 import type { VisitorLocation } from '@/components/visitors/VisitorGlobe';
 
 export const VISITOR_API = 'https://stats.planepig.top/visitor-stats.json';
+export const SYNC_INTERVAL_MS = 60 * 60 * 1000;
+// Allow time for a scheduled collection, KV propagation, and cached responses.
+export const MAX_AGE_MS = SYNC_INTERVAL_MS + 15 * 60 * 1000;
 
 export interface VisitorSnapshot {
   since: string;

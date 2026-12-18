@@ -2,10 +2,11 @@
 
 import VisitorGlobe from './VisitorGlobe';
 import { useVisitorSnapshot } from '@/lib/useVisitorSnapshot';
+import { MAX_AGE_MS } from '@/lib/visitor-snapshot';
 
 export default function VisitorStatistics() {
   const { snapshot, checkedAt } = useVisitorSnapshot();
-  const delayed = !!checkedAt && !!snapshot.updatedAt && checkedAt - Date.parse(snapshot.updatedAt) > 15 * 60 * 1000;
+  const delayed = !!checkedAt && !!snapshot.updatedAt && checkedAt - Date.parse(snapshot.updatedAt) > MAX_AGE_MS;
   const updated = snapshot.updatedAt && checkedAt ? new Date(snapshot.updatedAt).toLocaleString('en-GB', {
     day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short',
   }) : null;
@@ -22,7 +23,7 @@ export default function VisitorStatistics() {
     </header>
     <VisitorGlobe locations={snapshot.locations} />
     <p className="mt-5 text-xs leading-relaxed text-neutral-500" role="status">
-      Since Oct 19, 2026 · {delayed ? 'Showing last available statistics · Update delayed' : 'Updated every 5 minutes'}
+      Since Oct 19, 2026 · {delayed ? 'Showing last available statistics · Update delayed' : 'Updated hourly'}
       {updated && <> · Last synced: <time dateTime={snapshot.updatedAt!}>{updated}</time></>}
     </p>
   </>;

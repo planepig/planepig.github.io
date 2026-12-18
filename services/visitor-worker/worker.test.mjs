@@ -46,6 +46,20 @@ test('native scheduled execution persists newer data and a backup of the previou
   assert.equal((await env.STATS.get(STATUS_KEY)).success, true);
 });
 
+test('an unchanged hour updates freshness and status without overwriting the last distinct backup', async () => {
+  const saved = snapshot(instant - 60 * 60 * 1000);
+  const env = { STATS: storage(saved) };
+  const backup = snapshot(instant - 2 * 60 * 60 * 1000);
+  backup.total--; backup.locations[0].count--;
+  await env.STATS.put('previous-snapshot', JSON.stringify(backup));
+  const worker = createWorker({ now: () => instant, loader: async () => snapshot(), logger: quiet });
+  assert.equal((await (await worker.fetch(request(), env)).json()).stale, false);
+  await worker.scheduled({ scheduledTime: instant }, env);
+  assert.deepEqual(await env.STATS.get('previous-snapshot'), backup);
+  assert.equal((await env.STATS.get(SNAPSHOT_KEY)).updatedAt, new Date(instant).toISOString());
+  assert.equal((await env.STATS.get(STATUS_KEY)).success, true);
+});
+
 test('upstream failures retain all history and report a sanitized failure', async () => {
   const saved = snapshot(instant - MAX_AGE_MS);
   const env = { STATS: storage(saved) };

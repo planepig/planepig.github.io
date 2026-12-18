@@ -1,12 +1,12 @@
 {
   "since": "2026-10-19",
-  "updatedAt": "2026-10-27T04:15:46.838Z",
-  "total": 68,
+  "updatedAt": "2026-12-18T08:55:46.206Z",
+  "total": 170,
   "locations": [
     {
       "code": "SG",
       "name": "Singapore",
-      "count": 24,
+      "count": 60,
       "coordinates": [
         1.36666666,
         103.8
@@ -16,7 +16,7 @@
           "code": "SG-region-0",
           "name": "Unspecified region",
           "localName": null,
-          "count": 24,
+          "count": 60,
           "coordinates": null
         }
       ]
@@ -24,7 +24,7 @@
     {
       "code": "CN",
       "name": "China",
-      "count": 22,
+      "count": 43,
       "coordinates": [
         35,
         105
@@ -34,10 +34,27 @@
           "code": "CN-44",
           "name": "Guangdong",
           "localName": "广东省",
-          "count": 22,
+          "count": 39,
           "coordinates": [
             23.334643,
             113.429919
+          ]
+        },
+        {
+          "code": "CN-region-1",
+          "name": "Unspecified region",
+          "localName": null,
+          "count": 2,
+          "coordinates": null
+        },
+        {
+          "code": "CN-11",
+          "name": "Beijing",
+          "localName": "北京市",
+          "count": 2,
+          "coordinates": [
+            40.18994,
+            116.41995
           ]
         }
       ]
@@ -45,7 +62,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 11,
+      "count": 23,
       "coordinates": [
         38,
         -97
@@ -55,26 +72,61 @@
           "code": "US-region-0",
           "name": "California",
           "localName": null,
-          "count": 7,
+          "count": 12,
           "coordinates": null
         },
         {
           "code": "US-region-1",
+          "name": "Unspecified region",
+          "localName": null,
+          "count": 3,
+          "coordinates": null
+        },
+        {
+          "code": "US-region-2",
           "name": "Indiana",
           "localName": null,
           "count": 2,
           "coordinates": null
         },
         {
-          "code": "US-region-2",
+          "code": "US-region-3",
           "name": "Colorado",
           "localName": null,
           "count": 1,
           "coordinates": null
         },
         {
-          "code": "US-region-3",
+          "code": "US-region-4",
           "name": "Georgia",
+          "localName": null,
+          "count": 1,
+          "coordinates": null
+        },
+        {
+          "code": "US-region-5",
+          "name": "New York",
+          "localName": null,
+          "count": 1,
+          "coordinates": null
+        },
+        {
+          "code": "US-region-6",
+          "name": "Ohio",
+          "localName": null,
+          "count": 1,
+          "coordinates": null
+        },
+        {
+          "code": "US-region-7",
+          "name": "Texas",
+          "localName": null,
+          "count": 1,
+          "coordinates": null
+        },
+        {
+          "code": "US-region-8",
+          "name": "Utah",
           "localName": null,
           "count": 1,
           "coordinates": null
@@ -84,7 +136,7 @@
     {
       "code": "HK",
       "name": "Hong Kong",
-      "count": 6,
+      "count": 22,
       "coordinates": [
         22.267,
         114.188
@@ -94,7 +146,39 @@
           "code": "HK-region-0",
           "name": "Unspecified region",
           "localName": null,
-          "count": 6,
+          "count": 19,
+          "coordinates": null
+        },
+        {
+          "code": "HK-region-1",
+          "name": "Kowloon City",
+          "localName": null,
+          "count": 2,
+          "coordinates": null
+        },
+        {
+          "code": "HK-region-2",
+          "name": "Tuen Mun",
+          "localName": null,
+          "count": 1,
+          "coordinates": null
+        }
+      ]
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "count": 5,
+      "coordinates": [
+        36,
+        138
+      ],
+      "regions": [
+        {
+          "code": "JP-region-0",
+          "name": "Tokyo",
+          "localName": null,
+          "count": 5,
           "coordinates": null
         }
       ]
@@ -102,7 +186,7 @@
     {
       "code": "AE",
       "name": "United Arab Emirates",
-      "count": 1,
+      "count": 4,
       "coordinates": [
         24,
         54
@@ -111,6 +195,110 @@
         {
           "code": "AE-region-0",
           "name": "Dubai",
+          "localName": null,
+          "count": 4,
+          "coordinates": null
+        }
+      ]
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "count": 2,
+      "coordinates": [
+        -10,
+        -55
+      ],
+      "regions": [
+        {
+          "code": "BR-region-0",
+          "name": "Unspecified region",
+          "localName": null,
+          "count": 1,
+          "coordinates": null
+        },
+        {
+          "code": "BR-region-1",
+          "name": "Sao Paulo",
+          "localName": null,
+          "count": 1,
+          "coordinates": null
+        }
+      ]
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "count": 2,
+      "coordinates": [
+        20,
+        77
+      ],
+      "regions": [
+        {
+          "code": "IN-region-0",
+          "name": "Maharashtra",
+          "localName": null,
+          "count": 2,
+          "coordinates": null
+        }
+      ]
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "count": 2,
+      "coordinates": [
+        37,
+        127.5
+      ],
+      "regions": [
+        {
+          "code": "KR-region-0",
+          "name": "Seoul",
+          "localName": null,
+          "count": 2,
+          "coordinates": null
+        }
+      ]
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
+      "count": 2,
+      "coordinates": [
+        23.5,
+        121
+      ],
+      "regions": [
+        {
+          "code": "TW-region-0",
+          "name": "Taichung City",
+          "localName": null,
+          "count": 1,
+          "coordinates": null
+        },
+        {
+          "code": "TW-region-1",
+          "name": "Taipei City",
+          "localName": null,
+          "count": 1,
+          "coordinates": null
+        }
+      ]
+    },
+    {
+      "code": "CO",
+      "name": "Colombia",
+      "count": 1,
+      "coordinates": [
+        4,
+        -72
+      ],
+      "regions": [
+        {
+          "code": "CO-region-0",
+          "name": "Bogota D.C.",
           "localName": null,
           "count": 1,
           "coordinates": null
@@ -136,24 +324,6 @@
       ]
     },
     {
-      "code": "KR",
-      "name": "South Korea",
-      "count": 1,
-      "coordinates": [
-        37,
-        127.5
-      ],
-      "regions": [
-        {
-          "code": "KR-region-0",
-          "name": "Seoul",
-          "localName": null,
-          "count": 1,
-          "coordinates": null
-        }
-      ]
-    },
-    {
       "code": "SE",
       "name": "Sweden",
       "count": 1,
@@ -172,17 +342,35 @@
       ]
     },
     {
-      "code": "TW",
-      "name": "Taiwan",
+      "code": "VN",
+      "name": "Vietnam",
       "count": 1,
       "coordinates": [
-        23.5,
-        121
+        16.16666666,
+        107.83333333
       ],
       "regions": [
         {
-          "code": "TW-region-0",
-          "name": "Taichung City",
+          "code": "VN-region-0",
+          "name": "Tinh Vinh Long",
+          "localName": null,
+          "count": 1,
+          "coordinates": null
+        }
+      ]
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "count": 1,
+      "coordinates": [
+        -29,
+        24
+      ],
+      "regions": [
+        {
+          "code": "ZA-region-0",
+          "name": "Eastern Cape",
           "localName": null,
           "count": 1,
           "coordinates": null

@@ -1,11 +1,11 @@
 import { createLocationLoader } from '../../src/lib/visitor-data.mjs';
-import { isVisitorSnapshot } from '../../src/lib/visitor-snapshot.ts';
+import { isVisitorSnapshot, MAX_AGE_MS } from '../../src/lib/visitor-snapshot.ts';
 import coordinates from './locations.json' with { type: 'json' };
 import seed from './seed.json' with { type: 'json' };
 
 export const SNAPSHOT_KEY = 'snapshot';
 export const STATUS_KEY = 'sync-status';
-export const MAX_AGE_MS = 15 * 60 * 1000;
+export { MAX_AGE_MS };
 const loadLocations = createLocationLoader(coordinates.countries, coordinates.provinces);
 
 const responseHeaders = {
@@ -66,8 +66,10 @@ export function createWorker({ loader = loadLocations, fetcher = fetch, now = Da
       const data = await loader(request, new Date(startedAt));
       if (!isVisitorSnapshot(data)) throw new Error('Invalid statistics');
       if (!preservesHistory(data, previous)) throw new Error('Historical counts would decrease');
-      // The old snapshot is retained before the new aggregate replaces it.
-      await env.STATS.put('previous-snapshot', JSON.stringify(previous));
+      // Keep the last distinct aggregate instead of backing up identical counts every hour.
+      if (JSON.stringify(data.locations) !== JSON.stringify(previous.locations)) {
+        await env.STATS.put('previous-snapshot', JSON.stringify(previous));
+      }
       await env.STATS.put(SNAPSHOT_KEY, JSON.stringify(data));
       await env.STATS.put(STATUS_KEY, JSON.stringify({ scheduledTime, completedAt: new Date(now()).toISOString(), success: true }));
       logger.info('visitor_sync_succeeded', { scheduledTime, updatedAt: data.updatedAt, total: data.total });

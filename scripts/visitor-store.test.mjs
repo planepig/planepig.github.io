@@ -73,3 +73,30 @@ test('a synchronous network failure does not leave the store permanently stuck',
   await store.refresh(); await store.refresh();
   assert.equal(calls, 2); assert.equal(store.getSnapshot().snapshot.total, 10);
 });
+
+test('a visible tab skips redundant reads, then retries a delayed hourly snapshot', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: instant });
+  let calls = 0;
+  const store = createVisitorStore({ initial: sample(), api, fetcher: async () => {
+    calls++;
+    return new Response(JSON.stringify(calls < 3 ? sample() : sample(8, Date.now())));
+  } });
+  const stop = store.activate();
+  await store.refresh();
+  t.mock.timers.tick(60 * 60_000);
+  await Promise.resolve();
+  assert.equal(calls, 1);
+  t.mock.timers.tick(2 * 60_000);
+  await Promise.resolve();
+  assert.equal(calls, 2);
+  await store.refresh();
+  t.mock.timers.tick(5 * 60_000);
+  await Promise.resolve();
+  assert.equal(calls, 3);
+  await store.refresh();
+  assert.equal(store.getSnapshot().snapshot.total, 8);
+  stop();
+  t.mock.timers.tick(2 * 60 * 60_000);
+  await Promise.resolve();
+  assert.equal(calls, 3);
+});
