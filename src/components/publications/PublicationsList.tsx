@@ -25,6 +25,11 @@ function getPreviewSrc(preview: string) {
     return `/papers/${preview.replace(/^\/+/, '')}`;
 }
 
+function venueLabel(pub: Publication) {
+    const venue = [pub.journal || pub.conference, pub.year].filter(Boolean).join(' ');
+    return pub.presentation ? `${venue} (${pub.presentation})` : venue;
+}
+
 export default function PublicationsList({ config, publications, embedded = false, viewAllHref }: PublicationsListProps) {
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedYear, setSelectedYear] = useState<number | 'all'>('all');
@@ -45,12 +50,12 @@ export default function PublicationsList({ config, publications, embedded = fals
 
     // Filter publications
     const filteredPublications = useMemo(() => {
+        const query = searchQuery.trim().toLowerCase();
         return publications.filter(pub => {
             const matchesSearch =
-                pub.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                pub.authors.some(author => author.name.toLowerCase().includes(searchQuery.toLowerCase())) ||
-                pub.journal?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                pub.conference?.toLowerCase().includes(searchQuery.toLowerCase());
+                pub.title.toLowerCase().includes(query) ||
+                pub.authors.some(author => author.name.toLowerCase().includes(query)) ||
+                venueLabel(pub).toLowerCase().includes(query);
 
             const matchesYear = selectedYear === 'all' || pub.year === selectedYear;
             const matchesType = selectedType === 'all' || pub.type === selectedType;
@@ -68,7 +73,10 @@ export default function PublicationsList({ config, publications, embedded = fals
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1 * index }}
-                className="w-full bg-white dark:bg-neutral-900 p-5 rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 hover:shadow-md transition-all duration-200"
+                className={cn(
+                    'flex w-full flex-col bg-white dark:bg-neutral-900 p-5 rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 hover:shadow-md transition-all duration-200',
+                    !pub.preview && 'self-start'
+                )}
             >
                 {pub.preview && (
                     <button
@@ -94,10 +102,15 @@ export default function PublicationsList({ config, publications, embedded = fals
                     </h3>
                     <p className="text-sm text-neutral-600 dark:text-neutral-500 mb-2">
                         {pub.authors.map((author, idx) => (
-                            <span key={idx}>
-                                <span className={`${author.isHighlighted ? 'font-semibold text-accent' : ''} ${author.isCoAuthor ? `underline underline-offset-4 ${author.isHighlighted ? 'decoration-accent' : 'decoration-neutral-400'}` : ''}`}>
+                            <span key={idx} className={author.isCoAuthor ? 'whitespace-nowrap' : undefined}>
+                                <span className={cn(
+                                    author.isHighlighted && 'font-semibold text-accent',
+                                    author.isCoAuthor && 'underline underline-offset-4',
+                                    author.isCoAuthor && !author.isHighlighted && 'decoration-neutral-400'
+                                )}>
                                     {author.name}
                                 </span>
+                                {author.isCoAuthor && <sup title="Equal contribution" className={author.isHighlighted ? 'text-accent' : undefined}>*</sup>}
                                 {author.isCorresponding && (
                                     <sup className={`ml-0 ${author.isHighlighted ? 'text-accent' : 'text-neutral-600 dark:text-neutral-400'}`}>†</sup>
                                 )}
@@ -105,17 +118,22 @@ export default function PublicationsList({ config, publications, embedded = fals
                             </span>
                         ))}
                     </p>
-                    <p className="text-sm font-medium text-neutral-800 dark:text-neutral-600 mb-3">
-                        {pub.journal || pub.conference} {pub.year}
+                    <p className="mt-auto text-sm font-medium text-primary mb-3">
+                        {venueLabel(pub)}
                     </p>
-                    <PublicationBadges pub={pub} className="mt-auto" />
+                    <PublicationBadges pub={pub} />
                 </div>
             </motion.div>
         );
     };
 
-    const leftColumnPublications = filteredPublications.filter((_, index) => index % 2 === 0);
-    const rightColumnPublications = filteredPublications.filter((_, index) => index % 2 === 1);
+    const showContributionNote = publications.some(pub => pub.authors.some(author => author.isCoAuthor));
+
+    const renderGrid = (papers: Publication[]) => (
+        <div className="grid gap-6 @[42rem]:grid-cols-2">
+            {papers.map(renderPublicationCard)}
+        </div>
+    );
 
     return (
         <motion.div
@@ -123,8 +141,8 @@ export default function PublicationsList({ config, publications, embedded = fals
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
         >
-            <div className="mb-8">
-                <div className="flex items-center justify-between gap-4 mb-4">
+            <div className="mb-6">
+                <div className="flex items-center justify-between gap-4">
                     <h1 className={`${embedded ? "text-2xl" : "text-4xl"} font-serif font-bold text-primary`}>{config.title}</h1>
                     {embedded && viewAllHref && (
                         <a
@@ -137,6 +155,9 @@ export default function PublicationsList({ config, publications, embedded = fals
                         </a>
                     )}
                 </div>
+                {showContributionNote && (
+                    <p className="mt-1 text-xs text-neutral-500">* Equal contribution</p>
+                )}
                 {config.description && (
                     <p className={`${embedded ? "text-base" : "text-lg"} text-neutral-600 dark:text-neutral-500 max-w-2xl`}>
                         {config.description}
@@ -256,32 +277,24 @@ export default function PublicationsList({ config, publications, embedded = fals
             )}
 
             {/* Publications Grid */}
-            <div className="@container">
+            <div className="@container space-y-10">
                 {filteredPublications.length === 0 ? (
                     <div className="text-center py-12 text-neutral-500">
                         No publications found matching your criteria.
                     </div>
-                ) : (
-                    <>
-                        <div className="space-y-6 @[42rem]:hidden">
-                            {filteredPublications.map((pub, index) => renderPublicationCard(pub, index))}
-                        </div>
-                        <div className="hidden gap-6 @[42rem]:grid @[42rem]:grid-cols-2">
-                            <div className="space-y-6">
-                                {leftColumnPublications.map((pub) => {
-                                    const originalIndex = filteredPublications.indexOf(pub);
-                                    return renderPublicationCard(pub, originalIndex);
-                                })}
-                            </div>
-                            <div className="space-y-6">
-                                {rightColumnPublications.map((pub) => {
-                                    const originalIndex = filteredPublications.indexOf(pub);
-                                    return renderPublicationCard(pub, originalIndex);
-                                })}
-                            </div>
-                        </div>
-                    </>
-                )}
+                ) : embedded ? renderGrid(filteredPublications) : years.map(year => {
+                    const papers = filteredPublications.filter(pub => pub.year === year);
+                    if (!papers.length) return null;
+                    return (
+                        <section key={year} aria-labelledby={`year-${year}`}>
+                            <h2 id={`year-${year}`} className="mb-4 flex items-center gap-4 text-2xl font-serif font-bold text-primary">
+                                {year}
+                                <span className="h-px flex-1 bg-neutral-200" />
+                            </h2>
+                            {renderGrid(papers)}
+                        </section>
+                    );
+                })}
             </div>
 
             {/* Image Viewer */}

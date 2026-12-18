@@ -16,6 +16,7 @@ export interface Publication {
   abstract?: string;
   journal?: string;
   conference?: string;
+  presentation?: string;
   volume?: string;
   issue?: string;
   pages?: string;

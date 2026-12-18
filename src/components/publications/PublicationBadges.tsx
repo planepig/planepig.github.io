@@ -11,7 +11,7 @@ function normalizeArxivUrl(value?: string) {
 const badgeStyles = {
     pdf: 'border-red-200 bg-red-50 text-red-800 hover:border-red-300 hover:bg-red-100 dark:border-red-900/40 dark:bg-red-950/20 dark:text-red-300 dark:hover:bg-red-950/40',
     arxiv: 'border-red-200 bg-red-50 text-red-800 hover:border-red-300 hover:bg-red-100 dark:border-red-900/40 dark:bg-red-950/20 dark:text-red-300 dark:hover:bg-red-950/40',
-    github: 'border-neutral-300 bg-neutral-50 text-neutral-800 hover:border-neutral-400 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800',
+    github: 'border-neutral-300 bg-neutral-50 text-primary hover:border-neutral-400 hover:bg-neutral-100 dark:bg-neutral-100 dark:hover:bg-neutral-200',
     huggingface: 'border-amber-200 bg-amber-50 text-amber-900 hover:border-amber-300 hover:bg-amber-100 dark:border-amber-700/50 dark:bg-amber-950/20 dark:text-amber-200 dark:hover:bg-amber-950/40',
 };
 

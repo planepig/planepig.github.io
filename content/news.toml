@@ -1,7 +1,10 @@
-# Dates below are event/proceedings dates, not inferred acceptance dates.
+[[news]]
+date = "2026-12"
+content = "Four papers were accepted to **ICLR 2027**, including [WorkBorne](https://arxiv.org/abs/2610.14915) and [SkillForgeBench](https://arxiv.org/abs/2610.14918)."
+
 [[news]]
 date = "2026-08"
-content = "[LLM-as-a-Judge for Top-K Recommendation](https://arxiv.org/abs/2606.22961) was accepted to **KDD 2026** for an **oral presentation**."
+content = "[LLM-as-a-Judge for Top-K Recommendation](https://arxiv.org/abs/2606.22961) was accepted to **KDD 2026 Oral**."
 
 [[news]]
 date = "2026-07"

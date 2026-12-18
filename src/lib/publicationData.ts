@@ -10,6 +10,7 @@ interface RawPublication {
   corresponding_authors?: string[];
   journal?: string;
   conference?: string;
+  presentation?: string;
   year: number;
   month?: string;
   type?: PublicationType;
@@ -33,11 +34,12 @@ function isSameAuthor(a: string, b: string) {
   return a.trim().toLowerCase() === b.trim().toLowerCase();
 }
 
-export function selectLeadingAuthorPublications(publications: Publication[]) {
-  const authorPosition = (pub: Publication) => pub.authors.findIndex(author => author.isHighlighted);
-  return publications
-    .filter(pub => authorPosition(pub) >= 0 && authorPosition(pub) < 2)
-    .sort((a, b) => authorPosition(a) - authorPosition(b));
+export function sortByAuthorPosition(publications: Publication[]) {
+  const authorPosition = (pub: Publication) => {
+    const index = pub.authors.findIndex(author => author.isHighlighted);
+    return index < 0 ? Infinity : index;
+  };
+  return [...publications].sort((a, b) => authorPosition(a) - authorPosition(b));
 }
 
 function parseAuthors(raw: RawPublication, highlightName: string): Author[] {
@@ -83,6 +85,7 @@ export function loadPublications(filename: string): Publication[] {
         authors: parseAuthors(pub, config.author.name),
         journal: pub.journal,
         conference: pub.conference,
+        presentation: pub.presentation,
         year: pub.year,
         month: pub.month,
         type: pub.type || (pub.conference ? 'conference' : 'preprint'),

@@ -1,6 +1,6 @@
 import { getConfig } from '@/lib/config';
 import { getMarkdownContent, getTomlContent, getPageConfig } from '@/lib/content';
-import { loadPublications, selectLeadingAuthorPublications } from '@/lib/publicationData';
+import { loadPublications, sortByAuthorPosition } from '@/lib/publicationData';
 import Profile from '@/components/home/Profile';
 import About from '@/components/home/About';
 import SelectedPublications from '@/components/home/SelectedPublications';
@@ -176,7 +176,7 @@ export default function Home() {
               {page.type === 'publication' && (
                 <PublicationsList
                   config={page.config}
-                  publications={selectLeadingAuthorPublications(page.publications)}
+                  publications={sortByAuthorPosition(page.publications)}
                   embedded={true}
                   viewAllHref="/publications/"
                 />
