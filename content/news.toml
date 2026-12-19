@@ -4,15 +4,15 @@ content = "Four papers were accepted to **ICLR 2027**, including [WorkBorne](htt
 
 [[news]]
 date = "2026-08"
-content = "[LLM-as-a-Judge for Top-K Recommendation](https://arxiv.org/abs/2606.22961) was accepted to **KDD 2026 Oral**."
-
-[[news]]
-date = "2026-07"
-content = "[RubricBench](/papers/rubricbench.pdf) was accepted to the **ACL 2026 main conference**."
+content = "[LLM Judge for RecSys](https://arxiv.org/abs/2606.22961) was accepted to **KDD 2026** for an **Oral** presentation."
 
 [[news]]
 date = "2026-06"
 content = "I joined the **WeLM Team, Tencent** as a research intern."
+
+[[news]]
+date = "2026-04"
+content = "[RubricBench](/papers/rubricbench.pdf) was accepted to **ACL 2026 Main**."
 
 [[news]]
 date = "2025-09"
