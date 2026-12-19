@@ -9,8 +9,7 @@ function normalizeArxivUrl(value?: string) {
 }
 
 const badgeStyles = {
-    pdf: 'border-red-200 bg-red-50 text-red-800 hover:border-red-300 hover:bg-red-100 dark:border-red-900/40 dark:bg-red-950/20 dark:text-red-300 dark:hover:bg-red-950/40',
-    arxiv: 'border-red-200 bg-red-50 text-red-800 hover:border-red-300 hover:bg-red-100 dark:border-red-900/40 dark:bg-red-950/20 dark:text-red-300 dark:hover:bg-red-950/40',
+    paper: 'border-red-200 bg-red-50 text-red-800 hover:border-red-300 hover:bg-red-100 dark:border-red-900/40 dark:bg-red-950/20 dark:text-red-300 dark:hover:bg-red-950/40',
     github: 'border-neutral-300 bg-neutral-50 text-primary hover:border-neutral-400 hover:bg-neutral-100 dark:bg-neutral-100 dark:hover:bg-neutral-200',
     huggingface: 'border-amber-200 bg-amber-50 text-amber-900 hover:border-amber-300 hover:bg-amber-100 dark:border-amber-700/50 dark:bg-amber-950/20 dark:text-amber-200 dark:hover:bg-amber-950/40',
 };
@@ -23,18 +22,15 @@ interface BadgeLink {
 }
 
 export default function PublicationBadges({ pub, className }: { pub: Publication; className?: string }) {
+    const paperUrl = pub.url || normalizeArxivUrl(pub.arxiv || pub.arxivId) || (pub.pdfUnavailable ? undefined : pub.pdfUrl);
+    const showUnavailable = !paperUrl && pub.pdfUnavailable;
+    const paperIcon = <i className="fa-regular fa-file-lines text-[0.95rem] leading-none" aria-hidden="true" />;
     const links: BadgeLink[] = [
         {
-            kind: 'pdf',
-            label: 'PDF',
-            href: pub.pdfUnavailable ? undefined : pub.pdfUrl,
-            mark: <i className="fa-regular fa-file-pdf text-[0.95rem] leading-none" aria-hidden="true" />,
-        },
-        {
-            kind: 'arxiv',
-            label: 'arXiv',
-            href: normalizeArxivUrl(pub.arxiv || pub.arxivId),
-            mark: <i className="ai ai-arxiv text-[0.95rem] leading-none" aria-hidden="true" />,
+            kind: 'paper',
+            label: 'Paper',
+            href: paperUrl,
+            mark: paperIcon,
         },
         {
             kind: 'github',
@@ -52,19 +48,19 @@ export default function PublicationBadges({ pub, className }: { pub: Publication
 
     const availableLinks = links.filter((link): link is BadgeLink & { href: string } => Boolean(link.href));
 
-    if (availableLinks.length === 0 && !pub.pdfUnavailable) return null;
+    if (availableLinks.length === 0 && !showUnavailable) return null;
 
     return (
         <div className={cn('flex flex-wrap gap-2', className)}>
-            {pub.pdfUnavailable && (
+            {showUnavailable && (
                 <span
                     aria-disabled="true"
-                    aria-label="PDF temporarily unavailable"
-                    title="PDF temporarily unavailable"
+                    aria-label="Paper temporarily unavailable"
+                    title="Paper temporarily unavailable"
                     className="inline-flex h-7 cursor-not-allowed items-center gap-1.5 rounded-md border border-neutral-200 bg-neutral-100 px-2.5 text-xs font-medium text-neutral-400 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-500"
                 >
-                    <i className="fa-regular fa-file-pdf text-[0.95rem] leading-none" aria-hidden="true" />
-                    PDF
+                    {paperIcon}
+                    Paper
                 </span>
             )}
             {availableLinks.map((link) => (

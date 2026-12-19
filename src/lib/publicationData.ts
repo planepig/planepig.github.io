@@ -15,6 +15,7 @@ interface RawPublication {
   month?: string;
   type?: PublicationType;
   status?: PublicationStatus;
+  url?: string;
   pdf?: string;
   pdf_unavailable?: boolean;
   pages?: string;
@@ -92,6 +93,7 @@ export function loadPublications(filename: string): Publication[] {
         status: pub.status || 'published',
         pages: pub.pages,
         preview: pub.preview,
+        url: pub.url,
         arxiv: pub.arxiv,
         github: pub.github,
         huggingface: pub.huggingface,

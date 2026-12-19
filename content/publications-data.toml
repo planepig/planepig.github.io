@@ -33,7 +33,7 @@ github = "https://github.com/planepig/rubricbench"
 huggingface = "https://huggingface.co/datasets/DonJoey/rubricbench"
 type = "conference"
 preview = "rubricbench.webp"
-pdf = "/papers/rubricbench.pdf"
+url = "https://aclanthology.org/2026.acl-long.1439/"
 
 [[publications]]
 id = "caps"
