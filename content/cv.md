@@ -10,4 +10,4 @@
 
 Research on real-world task and environment synthesis, scalable rollout pipelines, and rubric-based evaluation for agentic post-training.
 
-[Download my full CV](/CV_JunyiZhou.pdf?v=b2e53899).
+[Download my full CV](/CV_JunyiZhou.pdf?v=165c5705).
