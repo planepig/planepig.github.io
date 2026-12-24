@@ -1,0 +1,31 @@
+.logo {
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Keep the original colours in light mode. In dark mode, only lighten the lettering. */
+:global(.dark) .logo[data-logo="welm.png"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f1f5f9;
+    mask: url("/papers/welm.png") center / contain no-repeat;
+    /* The gap between “We” and “LM” sits at 54% of the wordmark. */
+    clip-path: inset(0 46% 0 0);
+}
+
+/* The Hunyuan wordmark is printed on white. Screen out the inverted paper. */
+:global(.dark) .logo[data-logo="tencent-hunyuan.png"] img {
+    clip-path: inset(0 0 0 34%);
+    filter: invert(1) contrast(1.1) brightness(1.03);
+    mix-blend-mode: screen;
+}
+
+:global(.dark) .logo[data-logo="tencent-hunyuan.png"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/papers/tencent-hunyuan.png") center / contain no-repeat;
+    /* Show the blue emblem without the surrounding white corners. */
+    clip-path: ellipse(15.4% 47.7% at 16.2% 50.8%);
+}

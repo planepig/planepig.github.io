@@ -20,6 +20,7 @@ year = 2027
 status = "accepted"
 type = "conference"
 preview = "skillforgebench.webp"
+logo = { src = "welm.png", alt = "WeLM", width = 55, height = 15 }
 arxiv = "https://arxiv.org/abs/2610.14918"
 
 [[publications]]

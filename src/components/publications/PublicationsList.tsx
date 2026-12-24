@@ -14,6 +14,7 @@ import { PublicationPageConfig } from '@/types/page';
 import { cn } from '@/lib/utils';
 import ImageViewer from '@/components/ui/ImageViewer';
 import PublicationBadges from '@/components/publications/PublicationBadges';
+import styles from './PublicationLogo.module.css';
 
 interface PublicationsListProps {
     config: PublicationPageConfig;
@@ -123,13 +124,14 @@ export default function PublicationsList({ config, publications, embedded = fals
                         pub.logo && 'flex min-h-[21px] items-center justify-between gap-3')}>
                         {venueLabel(pub)}
                         {pub.logo && (
-                            <Image
-                                src={getPreviewSrc(pub.logo.src)}
-                                alt={pub.logo.alt}
-                                width={pub.logo.width}
-                                height={pub.logo.height}
-                                className="shrink-0 dark:bg-white dark:ring-4 dark:ring-white dark:rounded-sm"
-                            />
+                            <span className={styles.logo} data-logo={pub.logo.src}>
+                                <Image
+                                    src={getPreviewSrc(pub.logo.src)}
+                                    alt={pub.logo.alt}
+                                    width={pub.logo.width}
+                                    height={pub.logo.height}
+                                />
+                            </span>
                         )}
                     </p>
                     <PublicationBadges pub={pub} />
