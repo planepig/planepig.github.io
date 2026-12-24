@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     MagnifyingGlassIcon,
@@ -118,8 +119,18 @@ export default function PublicationsList({ config, publications, embedded = fals
                             </span>
                         ))}
                     </p>
-                    <p className="mt-auto text-sm font-medium text-primary mb-3">
+                    <p className={cn('mt-auto text-sm font-medium text-primary mb-3',
+                        pub.logo && 'flex min-h-[21px] items-center justify-between gap-3')}>
                         {venueLabel(pub)}
+                        {pub.logo && (
+                            <Image
+                                src={getPreviewSrc(pub.logo.src)}
+                                alt={pub.logo.alt}
+                                width={pub.logo.width}
+                                height={pub.logo.height}
+                                className="shrink-0 dark:bg-white dark:ring-4 dark:ring-white dark:rounded-sm"
+                            />
+                        )}
                     </p>
                     <PublicationBadges pub={pub} />
                 </div>

@@ -46,6 +46,7 @@ export interface Publication {
   awards?: string[];
   featured?: boolean;
   preview?: string;
+  logo?: { src: string; alt: string; width: number; height: number };
   summary?: string;
   researchArea: ResearchArea;
   description?: string;
