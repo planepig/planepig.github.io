@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import VisitorStatistics from '@/components/visitors/VisitorStatistics';
-import { VISITOR_API } from '@/lib/visitor-snapshot';
 
 export const metadata: Metadata = {
   title: 'Visitors',
@@ -14,9 +13,9 @@ export default function VisitorsPage() {
     <Link href="/" className="inline-block mb-6 text-sm font-medium text-accent hover:underline">&larr; Back to homepage</Link>
     <VisitorStatistics />
     <div className="mt-5 space-y-2 text-xs leading-relaxed text-neutral-500">
-      <p>IP-based locations are approximate. Province markers use representative centres, not visitor addresses. Counts are cumulative since geographic tracking began. Earlier views have no location data. The footer and this map use the same statistics.</p>
-      <p>Only aggregate locations and counts are displayed. Statistics by <a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">GoatCounter</a> · <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer" className="hover:underline">Privacy</a></p>
-      <p>Country centres: <a href="https://github.com/mledoze/countries" className="hover:underline">mledoze/countries</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" className="hover:underline">ODbL</a>) · Province centres: <a href="https://datav.aliyun.com/portal/school/atlas/area_selector" className="hover:underline">DataV GeoAtlas</a> · <a href={VISITOR_API} className="hover:underline">Aggregate data</a></p>
+      <p>Locations are approximate. Each highlighted area has had at least one visit. The total matches the homepage footer.</p>
+      <p>Statistics by <a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">GoatCounter</a> · <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer" className="hover:underline">Privacy</a></p>
+      <p>Map boundaries by <a href="https://www.naturalearthdata.com/" className="hover:underline">Natural Earth</a> · Location centres by <a href="https://github.com/mledoze/countries" className="hover:underline">mledoze/countries</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" className="hover:underline">ODbL</a>) and <a href="https://datav.aliyun.com/portal/school/atlas/area_selector" className="hover:underline">DataV GeoAtlas</a></p>
     </div>
   </div>;
 }
